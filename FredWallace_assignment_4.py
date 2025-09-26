@@ -1,5 +1,5 @@
 student_name = "Fred Wallace"
-current_gpa = 4.0
+current_gpa = 3.7
 study_hours = 20
 social_points =65
 stress_level =  50
@@ -36,3 +36,43 @@ elif user_course_load == "C":
         social_points = social_points - 20
 else:
     print("Invalid choice.")
+
+#Part 3
+#Pass Test Case 3: Study strategy with membership and logical operators
+study_list = ["Math","Programming","English","Science","History"]
+print(study_list)
+user_studypick =input("Select a subject to study:")
+if user_studypick not in study_list:
+    print("Invalid choice.")
+
+if user_studypick in study_list and (current_gpa < 3.5 or study_hours < 12):
+    # Low GPA or low study hours
+    if user_studypick == "Math":
+        current_gpa += 0.2
+        social_points -= 10
+    elif user_studypick == "Programming":
+        current_gpa += 0.2
+        social_points -= 10
+    elif user_studypick == "English":
+        current_gpa += 0.2
+        social_points -= 11
+    elif user_studypick == "History":
+        current_gpa += 0.2
+        social_points += 15
+
+elif user_studypick in study_list and not (current_gpa < 3.5 or study_hours < 12):
+    # High GPA and enough study hours
+    if user_studypick == "Math":
+        current_gpa += 0.1
+        social_points += 9
+    elif user_studypick == "Programming":
+        current_gpa += 0.1
+        social_points += 6
+    elif user_studypick == "English":
+        current_gpa += 0.1
+        social_points += 4
+    elif user_studypick == "History":
+        current_gpa += 0.1
+        social_points += 3
+ 
+print(f"After studying {user_studypick}: Current GPA = {current_gpa}, Social Points = {social_points}")
