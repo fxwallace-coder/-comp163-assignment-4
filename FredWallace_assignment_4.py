@@ -37,25 +37,25 @@ elif user_course_load == "C":
 else:
     print("Invalid choice.")
 
-#Part 3
-#Pass Test Case 3: Study strategy with membership and logical operators
-study_list = ["Math","Programming","English","Science","History"]
+# Part 3
+# Pass Test Case 3: Study strategy with membership and logical operators
+study_list = ["Math", "Programming", "English", "Science", "History"]
 print(study_list)
-user_studypick =input("Select a subject to study:")
+user_studypick = input("Select a subject to study:")
 if user_studypick not in study_list:
     print("Invalid choice.")
 
 if user_studypick in study_list and (current_gpa < 3.5 or study_hours < 12):
     # Low GPA or low study hours
     if user_studypick == "Math":
-        current_gpa += 0.2
+        current_gpa -= 0.2
         social_points -= 10
     elif user_studypick == "Programming":
-        current_gpa += 0.2
+        current_gpa -= 0.2
         social_points -= 10
     elif user_studypick == "English":
-        current_gpa += 0.2
-        social_points -= 11
+        current_gpa -= 0.1
+        social_points += 11
     elif user_studypick == "History":
         current_gpa += 0.2
         social_points += 15
@@ -74,5 +74,19 @@ elif user_studypick in study_list and not (current_gpa < 3.5 or study_hours < 12
     elif user_studypick == "History":
         current_gpa += 0.1
         social_points += 3
- 
-print(f"After studying {user_studypick}: Current GPA = {current_gpa}, Social Points = {social_points}")
+
+print(f"After studying {user_studypick}: Current GPA = {current_gpa:.2f}, Social Points = {social_points}")
+
+#Part 4 Pass Test Case 4: Complete assessment with all concepts and multiple endings
+#3 different outcomes
+if current_gpa is not 0 :
+    if current_gpa < 3.5 and social_points>60:
+        print("You have not done good academically. :( ")
+    elif current_gpa > 3.5 and social_points>60:
+        print("You have done good academically and socially.")
+    elif current_gpa > 3.5 and social_points<60:
+        print("You have done good academically but not so much socially.")
+    else:
+        print("You have done good academically but not so much socially.")
+
+
